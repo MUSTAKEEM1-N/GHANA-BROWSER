@@ -1,0 +1,14 @@
+GHANA BROWSER — GHANA SEARCH DEFAULT TABS
+
+This update makes GHANA SEARCH open automatically when GHANA BROWSER starts and whenever you click the + button to open a new tab.
+
+INSTALLATION
+1. Close GHANA BROWSER completely.
+2. Open your GHANA-BROWSER project folder.
+3. Make a backup copy of your existing main.js.
+4. Extract this ZIP.
+5. Copy the included main.js into your GHANA-BROWSER folder and choose Replace the file.
+6. Open PowerShell in that folder and run: npm.cmd start
+7. Test startup and the + new-tab button.
+
+No other project files are changed. The custom newtab.html is kept in your folder as a backup, but the browser will now open GHANA SEARCH for startup and new tabs.

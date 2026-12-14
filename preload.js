@@ -1,0 +1,30 @@
+const { contextBridge, ipcRenderer } = require("electron");
+
+contextBridge.exposeInMainWorld("ghanaBrowser", {
+  setOverlayOpen: (isOpen) => ipcRenderer.invoke("browser:overlay:set", isOpen),
+  getTabs: () => ipcRenderer.invoke("browser:tabs:get"),
+  newTab: (options) => ipcRenderer.invoke("browser:tabs:new", options || {}),
+  activateTab: (id) => ipcRenderer.invoke("browser:tabs:activate", id),
+  closeTab: (id) => ipcRenderer.invoke("browser:tabs:close", id),
+  navigate: (address) => ipcRenderer.invoke("browser:navigate", address),
+  back: () => ipcRenderer.invoke("browser:back"),
+  forward: () => ipcRenderer.invoke("browser:forward"),
+  reload: () => ipcRenderer.invoke("browser:reload"),
+  home: () => ipcRenderer.invoke("browser:home"),
+  getBookmarks: () => ipcRenderer.invoke("browser:bookmarks:get"),
+  addBookmark: (item) => ipcRenderer.invoke("browser:bookmarks:add", item),
+  removeBookmark: (url) => ipcRenderer.invoke("browser:bookmarks:remove", url),
+  getHistory: () => ipcRenderer.invoke("browser:history:get"),
+  clearHistory: () => ipcRenderer.invoke("browser:history:clear"),
+  getDownloads: () => ipcRenderer.invoke("browser:downloads:get"),
+  openDownload: (path) => ipcRenderer.invoke("browser:downloads:open", path),
+  openDownloadsFolder: () => ipcRenderer.invoke("browser:downloads:folder"),
+  getWeatherForCity: (city) => ipcRenderer.invoke("live:weather-city", city),
+  getWeatherForCoords: (coords) => ipcRenderer.invoke("live:weather-coords", coords),
+  getNews: (category) => ipcRenderer.invoke("live:news", category),
+  onTabsUpdated: (callback) => ipcRenderer.on("browser:tabs-updated", (_event, data) => callback(data)),
+  onPageState: (callback) => ipcRenderer.on("browser:page-state", (_event, data) => callback(data)),
+  onBookmarksUpdated: (callback) => ipcRenderer.on("browser:bookmarks-updated", (_event, data) => callback(data)),
+  onHistoryUpdated: (callback) => ipcRenderer.on("browser:history-updated", (_event, data) => callback(data)),
+  onDownloadsUpdated: (callback) => ipcRenderer.on("browser:downloads-updated", (_event, data) => callback(data))
+});

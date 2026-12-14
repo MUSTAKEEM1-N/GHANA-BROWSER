@@ -1,0 +1,49 @@
+
+{
+  "name": "ghana-browser",
+  "productName": "GHANA BROWSER",
+  "version": "1.2.0",
+  "description": "GHANA BROWSER - Proudly Ghanaian, powered by GHANA SEARCH",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win nsis"
+  },
+  "keywords": ["ghana", "browser", "ghana-search"],
+  "author": "GHANA BROWSER",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.ghanabrowser.desktop",
+    "productName": "GHANA BROWSER",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "newtab.html",
+      "package.json"
+    ],
+    "win": {
+  "icon": "build/icon.ico",
+  "target": ["nsis"],
+  "artifactName": "GHANA-BROWSER-Setup-${version}.${ext}"
+},
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "GHANA BROWSER"
+    }
+  }
+}

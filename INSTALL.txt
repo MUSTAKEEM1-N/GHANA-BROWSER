@@ -1,0 +1,16 @@
+GHANA BROWSER — GHANA SEARCH DEFAULT TABS
+
+1. Close GHANA BROWSER completely.
+2. Open your GHANA-BROWSER project folder.
+3. Keep your backup copy of the old main.js.
+4. Extract this ZIP and copy the included main.js into the project folder,
+   replacing the existing main.js.
+5. Start the project with: npm.cmd start
+
+Expected result:
+- On browser launch, the first tab opens https://ghana-search.onrender.com
+- Clicking + opens GHANA SEARCH in a new tab.
+- Requests for the old custom "newtab" page are redirected to GHANA SEARCH.
+- Existing tab, history, bookmarks, downloads, and navigation code is retained.
+
+This updates the project source. It does not rebuild the Windows installer.

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GHANA BROWSER</title>
+<style>
+:root{color-scheme:dark;--bg:#171717;--panel:#222;--panel2:#2b2b2b;--text:#f4f4f4;--muted:#aaa;--gold:#d4af37;--line:#393939;--field:#303030}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text);overflow:hidden}
+body.light{color-scheme:light;--bg:#f4f4f4;--panel:#fff;--panel2:#ececec;--text:#191919;--muted:#666;--line:#ddd;--field:#f7f7f7}
+.topbar{height:48px;background:#101010;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 18px}
+.logo{font-size:19px;font-weight:800;letter-spacing:.7px}.logo span{color:var(--gold)}
+.tagline{font-size:10px;letter-spacing:1.2px;color:var(--gold)}
+.tabstrip{height:38px;background:var(--panel);display:flex;align-items:end;padding:0 8px;gap:5px;border-bottom:1px solid var(--line);overflow:hidden}
+.tabs{display:flex;align-items:end;gap:5px;overflow:auto;flex:1;height:100%}
+.tab{height:31px;max-width:220px;min-width:120px;padding:0 10px;background:var(--panel2);border:1px solid var(--line);border-bottom:2px solid transparent;border-radius:8px 8px 0 0;display:flex;align-items:center;gap:8px;font-size:12px;cursor:pointer}
+.tab.active{border-bottom-color:var(--gold);background:var(--bg)}
+.tab-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.tab-close{font-size:15px;color:var(--muted);padding:0 3px}
+.newtab{background:transparent;color:var(--gold);font-size:21px;padding:2px 9px}
+.toolbar{height:54px;background:var(--panel);display:flex;align-items:center;gap:7px;padding:7px 12px;border-bottom:1px solid var(--line)}
+button{border:0;border-radius:8px;background:var(--panel2);color:var(--text);padding:9px 12px;cursor:pointer;font-size:14px}
+button:hover{filter:brightness(1.13)}
+button:disabled{opacity:.35;cursor:default}
+.address{height:37px;flex:1;min-width:100px;border:1px solid var(--line);border-radius:22px;padding:0 16px;background:var(--field);color:var(--text);outline:none;font-size:13px}
+.address:focus{border-color:var(--gold)}
+.go{background:var(--gold);color:#111;font-weight:bold;padding:10px 18px}
+.star{font-size:17px}
+.bookmarks{height:27px;display:flex;align-items:center;gap:7px;padding:0 12px;background:var(--panel);border-bottom:1px solid var(--line);overflow:hidden}
+.bookmark-item{font-size:11px;color:var(--muted);background:transparent;padding:4px 8px;white-space:nowrap}
+.status{height:27px;background:var(--panel);display:flex;justify-content:space-between;align-items:center;padding:0 12px;color:var(--muted);font-size:10px;letter-spacing:.5px}
+.panel{position:absolute;z-index:20;top:167px;right:12px;width:min(480px,calc(100vw - 24px));max-height:calc(100vh - 210px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 35px #0008;padding:14px;display:none}
+.panel.show{display:block}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:bold}
+.panel h3{margin:0;font-size:15px}
+.panel-row{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid var(--line);font-size:12px}
+.panel-row .row-main{flex:1;min-width:0;cursor:pointer}
+.panel-row strong,.panel-row small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.panel-row small{color:var(--muted);margin-top:4px}
+.panel-row button{font-size:11px;padding:6px 8px}
+.panel-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.empty{color:var(--muted);font-size:13px;padding:18px 4px}
+.settings-section{padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.settings-section label{display:flex;gap:9px;align-items:center;margin-top:10px}
+#notice{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);background:#111;color:white;border:1px solid #555;border-radius:20px;padding:9px 15px;font-size:12px;display:none;z-index:30}
+@media(max-width:700px){.tagline{display:none}.toolbar{gap:4px;padding:6px}.toolbar button{padding:8px}.address{font-size:12px}.tab{min-width:95px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">GHANA <span>BROWSER</span></div>
+  <div class="tagline">PROUDLY GHANAIAN · POWERED BY GHANA SEARCH</div>
+</header>
+<div class="tabstrip">
+  <div class="tabs" id="tabs"></div>
+  <button class="newtab" id="newTab" title="New tab">+</button>
+</div>
+<div class="toolbar">
+  <button id="back" title="Back">←</button>
+  <button id="forward" title="Forward">→</button>
+  <button id="reload" title="Reload">↻</button>
+  <button id="home" title="GHANA SEARCH home">⌂</button>
+  <input id="address" class="address" autocomplete="off" spellcheck="false" placeholder="Search GHANA SEARCH or enter a website address">
+  <button id="bookmark" class="star" title="Bookmark this page">☆</button>
+  <button id="go" class="go">GO</button>
+  <button id="menu" title="Menu">⋮</button>
+</div>
+<div class="bookmarks" id="bookmarkBar"><span style="font-size:10px;color:var(--muted)">Your bookmarks will appear here</span></div>
+<div class="status"><span id="statusText">READY · GHANA SEARCH</span><span id="securityText">SAFE BROWSING · HTTP/HTTPS</span></div>
+
+<section class="panel" id="menuPanel">
+  <div class="panel-head"><h3>GHANA BROWSER MENU</h3><button data-close="menuPanel">✕</button></div>
+  <div class="panel-actions">
+    <button id="menuNewTab">＋ New tab</button><button id="privateTab">Private tab</button>
+    <button id="showBookmarks">Bookmarks</button><button id="showHistory">History</button>
+    <button id="showDownloads">Downloads</button><button id="showSettings">Settings</button>
+  </div>
+</section>
+<section class="panel" id="bookmarksPanel">
+  <div class="panel-head"><h3>Bookmarks</h3><button data-close="bookmarksPanel">✕</button></div>
+  <div id="bookmarksList"></div>
+</section>
+<section class="panel" id="historyPanel">
+  <div class="panel-head"><h3>Browsing history</h3><button data-close="historyPanel">✕</button></div>
+  <div id="historyList"></div><div class="panel-actions"><button id="clearHistory">Clear history</button></div>
+</section>
+<section class="panel" id="downloadsPanel">
+  <div class="panel-head"><h3>Downloads</h3><button data-close="downloadsPanel">✕</button></div>
+  <div id="downloadsList"></div><div class="panel-actions"><button id="openDownloadsFolder">Open downloads folder</button></div>
+</section>
+<section class="panel" id="settingsPanel">
+  <div class="panel-head"><h3>Settings</h3><button data-close="settingsPanel">✕</button></div>
+  <div class="settings-section"><strong>Appearance</strong><label><input type="checkbox" id="lightTheme"> Use light theme</label></div>
+  <div class="settings-section"><strong>Search</strong><p>Default search provider: GHANA SEARCH</p><p>Homepage: https://ghana-search.onrender.com</p></div>
+  <div class="settings-section"><strong>Privacy</strong><p>Private tabs do not save browsing history in GHANA BROWSER. Websites may still collect information.</p></div>
+  <div class="settings-section"><strong>About</strong><p>GHANA BROWSER · Proudly Ghanaian · Powered by GHANA SEARCH.</p></div>
+</section>
+<div id="notice"></div>
+
+<script>
+const api = window.ghanaBrowser;
+const $ = (id) => document.getElementById(id);
+let currentPage = {url:"",title:"",private:false};
+let currentBookmarks = [];
+let currentTabs = [];
+let activeTabId = null;
+let noticeTimer;
+
+function notify(message){
+  $("notice").textContent=message;$("notice").style.display="block";
+  clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$("notice").style.display="none",2400);
+}
+function closePanels(){
+  document.querySelectorAll(".panel").forEach(p=>p.classList.remove("show"));
+  api.setOverlayOpen(false);
+}
+function togglePanel(id){
+  const panel=$(id);const was=panel.classList.contains("show");
+  closePanels();
+  if(!was){panel.classList.add("show");api.setOverlayOpen(true);}
+}
+function safeText(value){return String(value??"");}
+function renderTabs(data){
+  currentTabs=data.tabs||[];
+  activeTabId=data.activeTabId||null;
+  const host=$("tabs");host.innerHTML="";
+  currentTabs.forEach(tab=>{
+    const el=document.createElement("div");el.className="tab"+(tab.id===data.activeTabId?" active":"");
+    const title=document.createElement("span");title.className="tab-title";title.textContent=tab.private?"🔒 "+(tab.title||"Private tab"):(tab.title||"New tab");
+    title.title=tab.url||"";
+    title.onclick=()=>api.activateTab(tab.id);
+    const close=document.createElement("span");close.className="tab-close";close.textContent="×";close.title="Close tab";
+    close.onclick=(event)=>{event.stopPropagation();api.closeTab(tab.id);};
+    el.append(title,close);el.onclick=()=>api.activateTab(tab.id);host.appendChild(el);
+  });
+}
+function updatePage(data){
+  currentPage=data;
+  $("address").value=data.url||"";
+  $("back").disabled=!data.canGoBack;$("forward").disabled=!data.canGoForward;
+  $("statusText").textContent=data.loading?"LOADING…":(data.private?"PRIVATE TAB · ":"READY · ")+(data.title||"GHANA BROWSER");
+  $("securityText").textContent=(data.url||"").startsWith("https:")?"SECURE CONNECTION · HTTPS":"HTTP/HTTPS";
+  const bookmarked=currentBookmarks.some(b=>b.url===data.url);
+  $("bookmark").textContent=bookmarked?"★":"☆";
+}
+function renderBookmarks(items){
+  currentBookmarks=items||[];
+  const bar=$("bookmarkBar");bar.innerHTML="";
+  if(!items.length){bar.innerHTML='<span style="font-size:10px;color:var(--muted)">Your bookmarks will appear here</span>';return;}
+  items.slice(0,12).forEach(item=>{
+    const b=document.createElement("button");b.className="bookmark-item";b.textContent=item.title||item.url;b.title=item.url;
+    b.onclick=()=>navigateTo(item.url);bar.appendChild(b);
+  });
+  if(items.length>12){const more=document.createElement("button");more.className="bookmark-item";more.textContent="More…";more.onclick=()=>openBookmarks();bar.appendChild(more);}
+}
+function renderList(hostId,items,kind){
+  const host=$(hostId);host.innerHTML="";
+  if(!items||!items.length){host.innerHTML='<div class="empty">Nothing here yet.</div>';return;}
+  items.forEach(item=>{
+    const row=document.createElement("div");row.className="panel-row";
+    const main=document.createElement("div");main.className="row-main";
+    const strong=document.createElement("strong");strong.textContent=item.title||item.filename||item.url||"Item";
+    const small=document.createElement("small");
+    if(kind==="history")small.textContent=(item.url||"")+" · "+new Date(item.visitedAt).toLocaleString();
+    else if(kind==="downloads")small.textContent=(item.state||"")+(item.total?` · ${Math.round(item.received/item.total*100)}%`:"")+" · "+(item.savePath||item.url||"");
+    else small.textContent=item.url||"";
+    main.append(strong,small);row.appendChild(main);
+    if(kind==="bookmarks"){
+      main.onclick=()=>{navigateTo(item.url);closePanels();};
+      const remove=document.createElement("button");remove.textContent="Remove";remove.onclick=()=>api.removeBookmark(item.url);row.appendChild(remove);
+    }else if(kind==="history"){
+      main.onclick=()=>{navigateTo(item.url);closePanels();};
+    }else if(kind==="downloads"){
+      if(item.savePath){const open=document.createElement("button");open.textContent="Open";open.onclick=()=>api.openDownload(item.savePath);row.appendChild(open);}
+    }
+    host.appendChild(row);
+  });
+}
+async function navigateTo(value){
+  const ok=await api.navigate(value);if(!ok)notify("Enter a valid website or search term.");else closePanels();
+}
+async function go(){const value=$("address").value.trim();if(value)await navigateTo(value);}
+function openBookmarks(){renderList("bookmarksList",currentBookmarks,"bookmarks");togglePanel("bookmarksPanel");}
+async function openHistory(){renderList("historyList",await api.getHistory(),"history");togglePanel("historyPanel");}
+async function openDownloads(){renderList("downloadsList",await api.getDownloads(),"downloads");togglePanel("downloadsPanel");}
+
+$("go").onclick=go;$("address").addEventListener("keydown",e=>{if(e.key==="Enter")go();if(e.key==="Escape")$("address").blur();});
+$("address").addEventListener("focus",()=>{$("address").select();});
+$("back").onclick=()=>api.back();$("forward").onclick=()=>api.forward();$("reload").onclick=()=>api.reload();$("home").onclick=()=>api.home();
+$("newTab").onclick=()=>api.newTab();$("menuNewTab").onclick=()=>{closePanels();api.newTab();};
+$("privateTab").onclick=()=>{closePanels();api.newTab({private:true});notify("Private tab opened. Its history is not saved.");};
+$("menu").onclick=()=>togglePanel("menuPanel");
+$("showBookmarks").onclick=openBookmarks;$("showHistory").onclick=openHistory;$("showDownloads").onclick=openDownloads;
+$("showSettings").onclick=()=>togglePanel("settingsPanel");
+$("bookmark").onclick=async()=>{
+  if(!currentPage.url)return;
+  if(currentBookmarks.some(b=>b.url===currentPage.url)){await api.removeBookmark(currentPage.url);notify("Bookmark removed.");}
+  else{await api.addBookmark({url:currentPage.url,title:currentPage.title});notify("Page bookmarked.");}
+};
+$("clearHistory").onclick=async()=>{await api.clearHistory();renderList("historyList",[],"history");notify("Browsing history cleared.");};
+$("openDownloadsFolder").onclick=()=>api.openDownloadsFolder();
+$("lightTheme").onchange=e=>{document.body.classList.toggle("light",e.target.checked);localStorage.setItem("ghana-browser-light",e.target.checked?"1":"0");};
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=closePanels);
+document.addEventListener("click",e=>{if(!e.target.closest(".panel")&&e.target.id!=="menu")closePanels();});
+document.addEventListener("keydown",e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="l"){e.preventDefault();$("address").focus();}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="t"){e.preventDefault();api.newTab();}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="w"){e.preventDefault();const active=currentTabs.find(t=>t.id===activeTabId);if(active)api.closeTab(active.id);}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="h"){e.preventDefault();openHistory();}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="j"){e.preventDefault();openDownloads();}
+});
+const savedTheme=localStorage.getItem("ghana-browser-light")==="1";$("lightTheme").checked=savedTheme;document.body.classList.toggle("light",savedTheme);
+api.onTabsUpdated(renderTabs);
+api.onPageState(updatePage);
+api.onBookmarksUpdated(items=>{renderBookmarks(items);if(currentPage.url)$("bookmark").textContent=items.some(b=>b.url===currentPage.url)?"★":"☆";});
+api.onHistoryUpdated(items=>{if($("historyPanel").classList.contains("show"))renderList("historyList",items,"history");});
+api.onDownloadsUpdated(items=>{if($("downloadsPanel").classList.contains("show"))renderList("downloadsList",items,"downloads");});
+(async()=>{
+  const [tabData,bms]=await Promise.all([api.getTabs(),api.getBookmarks()]);
+  renderTabs(tabData);renderBookmarks(bms);
+  const active=(tabData.tabs||[]).find(t=>t.id===tabData.activeTabId);
+  if(active) $("address").value=active.url||"";
+})();
+</script>
+</body>
+</html>
